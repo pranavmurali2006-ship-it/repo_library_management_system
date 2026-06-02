@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Book</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #223047;
+        }
+        .navbar {
+            min-height: 66px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 14px 28px;
+            background: #223047;
+            color: #ffffff;
+        }
+        .navbar h1 { margin: 0; font-size: 22px; }
+        .navbar a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 14px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.12);
+        }
+        .card {
+            width: min(100% - 32px, 520px);
+            margin: 34px auto;
+            padding: 26px;
+            background: #ffffff;
+            border: 1px solid #dce5f2;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(34, 48, 71, 0.08);
+        }
+        h2 { margin: 0 0 20px; }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #34425a;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 16px;
+            border: 1px solid #c8d3e3;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+        input:focus {
+            outline: none;
+            border-color: #2f6fed;
+            box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.14);
+        }
+        .message {
+            margin-bottom: 16px;
+            padding: 12px 14px;
+            border-radius: 6px;
+            background: #fff6dc;
+            color: #805b00;
+        }
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 4px;
+        }
+        button,
+        .btn {
+            border: 0;
+            border-radius: 6px;
+            padding: 12px 16px;
+            font-weight: bold;
+            font-size: 15px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        button { background: #2f6fed; color: #ffffff; }
+        .btn { background: #eef4ff; color: #255cc7; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Library Management System</h1>
+        <a href="/books/">Books</a>
+    </nav>
+
+    <main class="card">
+        <h2>Edit Book</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post" action="/books/edit/{{ book.id }}/">
+            {% csrf_token %}
+
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" value="{{ book.title }}" required>
+
+            <label for="author">Author</label>
+            <input type="text" id="author" name="author" value="{{ book.author }}" required>
+
+            <label for="category">Category</label>
+            <input type="text" id="category" name="category" value="{{ book.category }}" required>
+
+            <label for="publish_date">Publish Date</label>
+            <input type="date" id="publish_date" name="publish_date" value="{{ book.publish_date|date:'Y-m-d' }}" required>
+
+            <div class="actions">
+                <button type="submit">Update Book</button>
+                <a class="btn" href="/books/">Cancel</a>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

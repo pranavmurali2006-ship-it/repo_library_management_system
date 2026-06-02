@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Book</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #223047;
+        }
+        .navbar {
+            min-height: 66px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 14px 28px;
+            background: #223047;
+            color: #ffffff;
+        }
+        .navbar h1 { margin: 0; font-size: 22px; }
+        .navbar a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 14px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.12);
+        }
+        .card {
+            width: min(100% - 32px, 520px);
+            margin: 34px auto;
+            padding: 26px;
+            background: #ffffff;
+            border: 1px solid #dce5f2;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(34, 48, 71, 0.08);
+        }
+        h2 { margin: 0 0 14px; }
+        p { color: #5d6b82; line-height: 1.5; }
+        .book-box {
+            padding: 14px;
+            margin: 18px 0;
+            border-radius: 6px;
+            background: #f8fafd;
+            border: 1px solid #edf1f7;
+        }
+        .book-box strong { display: block; margin-bottom: 5px; }
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        button,
+        .btn {
+            border: 0;
+            border-radius: 6px;
+            padding: 12px 16px;
+            font-weight: bold;
+            font-size: 15px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        button { background: #d93025; color: #ffffff; }
+        .btn { background: #eef4ff; color: #255cc7; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Library Management System</h1>
+        <a href="/books/">Books</a>
+    </nav>
+
+    <main class="card">
+        <h2>Delete Book</h2>
+        <p>Are you sure you want to delete this book?</p>
+
+        <div class="book-box">
+            <strong>{{ book.title }}</strong>
+            <span>{{ book.author }} | {{ book.category }} | {{ book.publish_date }}</span>
+        </div>
+
+        <form method="post" action="/books/delete/{{ book.id }}/">
+            {% csrf_token %}
+            <div class="actions">
+                <button type="submit">Delete</button>
+                <a class="btn" href="/books/">Cancel</a>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

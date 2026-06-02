@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Librarian Dashboard</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(34, 197, 94, 0.2), transparent 30%),
+                radial-gradient(circle at top right, rgba(99, 102, 241, 0.2), transparent 32%),
+                linear-gradient(135deg, #f5fff9 0%, #f8f7ff 100%);
+            color: #1f2937;
+        }
+
+        .navbar {
+            height: 66px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 28px;
+            background: linear-gradient(135deg, #047857, #2563eb);
+            color: #ffffff;
+            box-shadow: 0 10px 24px rgba(37, 99, 235, 0.2);
+        }
+
+        .navbar h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .navbar a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 9px 14px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 245px 1fr;
+            min-height: calc(100vh - 66px);
+        }
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.9);
+            border-right: 1px solid rgba(37, 99, 235, 0.14);
+            padding: 24px 18px;
+        }
+
+        .librarian-box {
+            padding: 16px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #dcfce7, #dbeafe);
+            border: 1px solid #bfdbfe;
+            margin-bottom: 22px;
+        }
+
+        .librarian-box h2 {
+            margin: 0 0 6px;
+            font-size: 18px;
+        }
+
+        .librarian-box p {
+            margin: 0;
+            color: #5d6b82;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .menu {
+            display: grid;
+            gap: 8px;
+        }
+
+        .menu a {
+            display: block;
+            text-decoration: none;
+            color: #374151;
+            padding: 11px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .menu a.active,
+        .menu a:hover {
+            background: linear-gradient(135deg, #059669, #2563eb);
+            color: #ffffff;
+        }
+
+        .main {
+            padding: 28px;
+        }
+
+        .top-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .top-row h2 {
+            margin: 0 0 8px;
+            font-size: 28px;
+        }
+
+        .top-row p {
+            margin: 0;
+            color: #64748b;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .action-btn {
+            display: inline-block;
+            padding: 12px 16px;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #059669, #22c55e);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            white-space: nowrap;
+            box-shadow: 0 10px 20px rgba(5, 150, 105, 0.2);
+        }
+
+        .action-btn.secondary {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .card,
+        .panel {
+            background: #ffffff;
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            border-radius: 8px;
+            box-shadow: 0 10px 28px rgba(30, 41, 59, 0.09);
+        }
+
+        .card {
+            padding: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.2));
+            pointer-events: none;
+        }
+
+        .card > * {
+            position: relative;
+        }
+
+        .card:nth-child(1) {
+            background: linear-gradient(135deg, #dbeafe, #eff6ff);
+        }
+
+        .card:nth-child(2) {
+            background: linear-gradient(135deg, #dcfce7, #f0fdf4);
+        }
+
+        .card:nth-child(3) {
+            background: linear-gradient(135deg, #fee2e2, #fff1f2);
+        }
+
+        .card:nth-child(4) {
+            background: linear-gradient(135deg, #fef3c7, #fff7ed);
+        }
+
+        .card span {
+            display: block;
+            color: #5d6b82;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .card strong {
+            font-size: 28px;
+            color: #111827;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.7fr 1fr;
+            gap: 18px;
+        }
+
+        .panel {
+            padding: 20px;
+            border-top: 4px solid #22c55e;
+        }
+
+        .panel h3 {
+            margin: 0 0 16px;
+            font-size: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 12px 10px;
+            border-bottom: 1px solid #edf1f7;
+            font-size: 14px;
+        }
+
+        th {
+            color: #5d6b82;
+            background: #f8fafd;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .issued {
+            background: #e8f0ff;
+            color: #255cc7;
+        }
+
+        .returned {
+            background: #e7f7ee;
+            color: #147a3d;
+        }
+
+        .overdue {
+            background: #ffe6e6;
+            color: #a12525;
+        }
+
+        .request-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .request-item {
+            padding: 13px;
+            border-radius: 6px;
+            background: #f8fafd;
+            border: 1px solid #edf1f7;
+        }
+
+        .request-item strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .request-item span {
+            color: #5d6b82;
+            font-size: 14px;
+        }
+
+        .search-panel input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #c8d3e3;
+            border-radius: 6px;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .search-panel button {
+            width: 100%;
+            padding: 12px 14px;
+            border: 0;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #2563eb, #06b6d4);
+            color: #ffffff;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        @media (max-width: 900px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                border-right: 0;
+                border-bottom: 1px solid #dce5f2;
+            }
+
+            .cards,
+            .content-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                height: auto;
+                min-height: 66px;
+                padding: 14px 18px;
+                display: grid;
+                gap: 10px;
+            }
+
+            .main {
+                padding: 20px 14px;
+            }
+
+            .top-row {
+                display: block;
+            }
+
+            .quick-actions {
+                justify-content: flex-start;
+                margin-top: 14px;
+            }
+
+            .cards,
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Library Management System</h1>
+        <a href="{% url 'logout' %}">Logout</a>
+    </nav>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="librarian-box">
+                <h2>Librarian Panel</h2>
+                <p>{{ request.session.username|default:"Librarian" }}</p>
+            </div>
+
+            <nav class="menu">
+                <a href="#" class="active">Dashboard</a>
+                <a href="#">Issue Book</a>
+                <a href="#">Return Book</a>
+                <a href="/books/">Book Stock</a>
+                <a href="#">Student Requests</a>
+                <a href="#">Reports</a>
+            </nav>
+        </aside>
+
+        <main class="main">
+            <section class="top-row">
+                <div>
+                    <h2>Librarian Dashboard</h2>
+                    <p>Handle book issue, return, availability, and student requests from one place.</p>
+                </div>
+                <div class="quick-actions">
+                    <a href="#" class="action-btn">Issue Book</a>
+                    <a href="#" class="action-btn secondary">Return Book</a>
+                </div>
+            </section>
+
+            <section class="cards">
+                <div class="card">
+                    <span>Books Issued Today</span>
+                    <strong>14</strong>
+                </div>
+                <div class="card">
+                    <span>Returns Today</span>
+                    <strong>9</strong>
+                </div>
+                <div class="card">
+                    <span>Overdue Books</span>
+                    <strong>5</strong>
+                </div>
+                <div class="card">
+                    <span>Requests Pending</span>
+                    <strong>11</strong>
+                </div>
+            </section>
+
+            <section class="content-grid">
+                <div class="panel">
+                    <h3>Recent Transactions</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Book</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Anu Thomas</td>
+                                <td>Python Basics</td>
+                                <td>30 May 2026</td>
+                                <td><span class="status issued">Issued</span></td>
+                            </tr>
+                            <tr>
+                                <td>Rahul K</td>
+                                <td>Clean Code</td>
+                                <td>30 May 2026</td>
+                                <td><span class="status returned">Returned</span></td>
+                            </tr>
+                            <tr>
+                                <td>Meera P</td>
+                                <td>Database Systems</td>
+                                <td>28 May 2026</td>
+                                <td><span class="status overdue">Overdue</span></td>
+                            </tr>
+                            <tr>
+                                <td>John Mathew</td>
+                                <td>Web Development</td>
+                                <td>29 May 2026</td>
+                                <td><span class="status issued">Issued</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="panel search-panel">
+                    <h3>Find Book</h3>
+                    <input type="search" placeholder="Enter book title or author">
+                    <input type="text" placeholder="Enter accession number">
+                    <button type="button">Search</button>
+                </div>
+
+                <div class="panel">
+                    <h3>Pending Requests</h3>
+                    <div class="request-list">
+                        <div class="request-item">
+                            <strong>Clean Code</strong>
+                            <span>Requested by Anu Thomas.</span>
+                        </div>
+                        <div class="request-item">
+                            <strong>Operating System Concepts</strong>
+                            <span>Requested by Meera P.</span>
+                        </div>
+                        <div class="request-item">
+                            <strong>Data Structures</strong>
+                            <span>Requested by John Mathew.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>Stock Overview</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Available</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Computer Science</td>
+                                <td>334</td>
+                            </tr>
+                            <tr>
+                                <td>Literature</td>
+                                <td>256</td>
+                            </tr>
+                            <tr>
+                                <td>Commerce</td>
+                                <td>157</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

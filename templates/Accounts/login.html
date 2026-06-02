@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #eef4ff 0%, #dfe9ff 48%, #f7f9fc 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 88px 18px 24px;
+            box-sizing: border-box;
+        }
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            padding: 0 36px;
+            box-sizing: border-box;
+            background: #223047;
+            box-shadow: 0 8px 24px rgba(34, 48, 71, 0.16);
+            z-index: 10;
+        }
+        .navbar h2 {
+            margin: 0;
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: 0;
+            color: #ffffff;
+        }
+        .page-shell {
+            width: 100%;
+            max-width: 430px;
+            box-sizing: border-box;
+        }
+        .card {
+            background: #ffffff;
+            border: 1px solid #dce5f2;
+            border-radius: 8px;
+            box-shadow: 0 18px 48px rgba(34, 48, 71, 0.16);
+            padding: 34px 32px;
+        }
+        .brand {
+            text-align: center;
+            margin-bottom: 26px;
+        }
+        .brand h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            line-height: 1.2;
+            letter-spacing: 0;
+            color: #223047;
+        }
+        .brand p {
+            margin: 10px auto 0;
+            color: #5d6b82;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        .message-box {
+            margin-bottom: 20px;
+            padding: 12px 14px;
+            border-radius: 6px;
+            background: #fff6dc;
+            border: 1px solid #f2d28b;
+        }
+        .message-box p {
+            margin: 0;
+            color: #805b00;
+        }
+        .form-group {
+            display: grid;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+        .form-group input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px 14px;
+            border-radius: 6px;
+            border: 1px solid #c8d3e3;
+            background: #ffffff;
+            color: #223047;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .form-group input::placeholder {
+            color: #8190a5;
+        }
+        .form-group input:focus {
+            border-color: #2f6fed;
+            box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.14);
+        }
+        button[type="submit"] {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px 16px;
+            border: none;
+            border-radius: 6px;
+            background: #2f6fed;
+            color: white;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        button[type="submit"]:hover {
+            background: #255cc7;
+            transform: translateY(-1px);
+        }
+        .secondary-link {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #5d6b82;
+        }
+        .secondary-link p {
+            margin: 0;
+        }
+        .secondary-link a {
+            color: #2f6fed;
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .secondary-link a:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 480px) {
+            body {
+                padding: 88px 14px 20px;
+            }
+            .navbar {
+                justify-content: center;
+                padding: 0 16px;
+            }
+            .navbar h2 {
+                font-size: 1.05rem;
+                text-align: center;
+            }
+            .card {
+                padding: 28px 20px;
+            }
+            .brand h1 {
+                font-size: 1.45rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <h2>Library Management System</h2>
+    </nav>
+
+    <div class="page-shell">
+        <div class="card">
+            <div class="brand">
+                <h1>Library Management System</h1>
+                <p>Student sign-in to access books, requests, and your account.</p>
+            </div>
+
+            {% if messages %}
+                <div class="message-box">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form method="post" action="{% url 'login' %}">
+                {% csrf_token %}
+                <div class="form-group">
+                    <input type="email" name="email" placeholder="Email address" required>
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+                <button type="submit">Login</button>
+            </form>
+
+            <div class="secondary-link">
+                <p>New here? <a href="{% url 'register' %}">Create an account</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

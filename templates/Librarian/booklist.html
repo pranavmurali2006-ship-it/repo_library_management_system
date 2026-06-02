@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book List</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #223047;
+        }
+        .navbar {
+            min-height: 66px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 14px 28px;
+            background: #223047;
+            color: #ffffff;
+        }
+        .navbar h1 { margin: 0; font-size: 22px; }
+        .navbar a,
+        .btn {
+            display: inline-block;
+            padding: 10px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .navbar a { color: #ffffff; background: rgba(255, 255, 255, 0.12); }
+        .main {
+            max-width: 1050px;
+            margin: 32px auto;
+            padding: 0 18px;
+        }
+        .top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+        .top-row h2 { margin: 0; font-size: 28px; }
+        .btn-primary { background: #2f6fed; color: #ffffff; }
+        .btn-edit { background: #eef4ff; color: #255cc7; }
+        .btn-delete { background: #ffe6e6; color: #a12525; }
+        .message {
+            margin-bottom: 16px;
+            padding: 12px 14px;
+            border-radius: 6px;
+            background: #eef5ff;
+            color: #1d4f91;
+        }
+        .panel {
+            overflow-x: auto;
+            background: #ffffff;
+            border: 1px solid #dce5f2;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(34, 48, 71, 0.08);
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th,
+        td {
+            text-align: left;
+            padding: 13px 14px;
+            border-bottom: 1px solid #edf1f7;
+            font-size: 14px;
+        }
+        th { color: #5d6b82; background: #f8fafd; }
+        tr:last-child td { border-bottom: 0; }
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .empty {
+            padding: 22px;
+            text-align: center;
+            color: #5d6b82;
+        }
+        @media (max-width: 640px) {
+            .navbar,
+            .top-row { align-items: flex-start; flex-direction: column; }
+            .top-row h2 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Library Management System</h1>
+        <a href="{% url 'logout' %}">Logout</a>
+    </nav>
+
+    <main class="main">
+        <div class="top-row">
+            <h2>Books</h2>
+            <a class="btn btn-primary" href="/books/add/">Add Book</a>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <section class="panel">
+            {% if books %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>Category</th>
+                            <th>Publish Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in books %}
+                            <tr>
+                                <td>{{ item.title }}</td>
+                                <td>{{ item.author }}</td>
+                                <td>{{ item.category }}</td>
+                                <td>{{ item.publish_date }}</td>
+                                <td>
+                                    <div class="actions">
+                                        <a class="btn btn-edit" href="/books/edit/{{ item.id }}/">Edit</a>
+                                        <a class="btn btn-delete" href="/books/delete/{{ item.id }}/">Delete</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <div class="empty">No books added yet.</div>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>

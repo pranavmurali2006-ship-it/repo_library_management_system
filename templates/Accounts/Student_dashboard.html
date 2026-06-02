@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(14, 165, 233, 0.2), transparent 30%),
+                radial-gradient(circle at top right, rgba(245, 158, 11, 0.2), transparent 32%),
+                linear-gradient(135deg, #f5fbff 0%, #fffaf0 100%);
+            color: #1f2937;
+        }
+
+        .navbar {
+            height: 66px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 28px;
+            background: linear-gradient(135deg, #0f766e, #2563eb);
+            color: #ffffff;
+            box-shadow: 0 10px 24px rgba(37, 99, 235, 0.2);
+        }
+
+        .navbar h1 {
+            margin: 0;
+            font-size: 22px;
+            letter-spacing: 0;
+        }
+
+        .navbar a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 9px 14px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            min-height: calc(100vh - 66px);
+        }
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.9);
+            border-right: 1px solid rgba(14, 165, 233, 0.14);
+            padding: 24px 18px;
+        }
+
+        .student-box {
+            padding: 16px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #ccfbf1, #dbeafe);
+            border: 1px solid #bfdbfe;
+            margin-bottom: 22px;
+        }
+
+        .student-box h2 {
+            margin: 0 0 6px;
+            font-size: 18px;
+        }
+
+        .student-box p {
+            margin: 0;
+            color: #5d6b82;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .menu {
+            display: grid;
+            gap: 8px;
+        }
+
+        .menu a {
+            display: block;
+            text-decoration: none;
+            color: #374151;
+            padding: 11px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .menu a.active,
+        .menu a:hover {
+            background: linear-gradient(135deg, #0f766e, #0ea5e9);
+            color: #ffffff;
+        }
+
+        .main {
+            padding: 28px;
+        }
+
+        .welcome {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .welcome h2 {
+            margin: 0 0 8px;
+            font-size: 28px;
+        }
+
+        .welcome p {
+            margin: 0;
+            color: #64748b;
+        }
+
+        .search-box {
+            min-width: 260px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #c8d3e3;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .card,
+        .panel {
+            background: #ffffff;
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            border-radius: 8px;
+            box-shadow: 0 10px 28px rgba(30, 41, 59, 0.09);
+        }
+
+        .card {
+            padding: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.2));
+            pointer-events: none;
+        }
+
+        .card > * {
+            position: relative;
+        }
+
+        .card:nth-child(1) {
+            background: linear-gradient(135deg, #dbeafe, #eff6ff);
+        }
+
+        .card:nth-child(2) {
+            background: linear-gradient(135deg, #fef3c7, #fff7ed);
+        }
+
+        .card:nth-child(3) {
+            background: linear-gradient(135deg, #fce7f3, #fff1f2);
+        }
+
+        .card:nth-child(4) {
+            background: linear-gradient(135deg, #dcfce7, #f0fdf4);
+        }
+
+        .card span {
+            display: block;
+            color: #5d6b82;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .card strong {
+            font-size: 28px;
+            color: #111827;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.7fr 1fr;
+            gap: 18px;
+        }
+
+        .panel {
+            padding: 20px;
+            border-top: 4px solid #0ea5e9;
+        }
+
+        .panel h3 {
+            margin: 0 0 16px;
+            font-size: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 12px 10px;
+            border-bottom: 1px solid #edf1f7;
+            font-size: 14px;
+        }
+
+        th {
+            color: #5d6b82;
+            font-weight: bold;
+            background: #f8fafd;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status.returned {
+            background: #e7f7ee;
+            color: #147a3d;
+        }
+
+        .status.due {
+            background: #fff1d7;
+            color: #9a5b00;
+        }
+
+        .activity {
+            display: grid;
+            gap: 14px;
+        }
+
+        .activity-item {
+            padding-bottom: 14px;
+            border-bottom: 1px solid #edf1f7;
+        }
+
+        .activity-item:last-child {
+            padding-bottom: 0;
+            border-bottom: 0;
+        }
+
+        .activity-item strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .activity-item span {
+            color: #5d6b82;
+            font-size: 14px;
+        }
+
+        .profile-list {
+            display: grid;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .profile-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 11px 0;
+            border-bottom: 1px solid #edf1f7;
+        }
+
+        .profile-row span {
+            color: #5d6b82;
+        }
+
+        .profile-row strong {
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 900px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                border-right: 0;
+                border-bottom: 1px solid #dce5f2;
+            }
+
+            .cards,
+            .content-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .welcome {
+                display: block;
+            }
+
+            .search-box {
+                min-width: 0;
+                margin-top: 16px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                height: auto;
+                min-height: 66px;
+                padding: 14px 18px;
+                display: grid;
+                gap: 10px;
+            }
+
+            .navbar h1 {
+                font-size: 19px;
+            }
+
+            .main {
+                padding: 20px 14px;
+            }
+
+            .cards,
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            th,
+            td {
+                padding: 10px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Library Management System</h1>
+        <a href="{% url 'logout' %}">Logout</a>
+    </nav>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="student-box">
+                <h2>Student Panel</h2>
+                <p>{{ request.session.username }}</p>
+            </div>
+
+            <nav class="menu">
+                <a href="#" class="active">Dashboard</a>
+                <a href="#">My Books</a>
+                <a href="#">Search Books</a>
+                <a href="#">Requests</a>
+                <a href="#">Profile</a>
+            </nav>
+        </aside>
+
+        <main class="main">
+            <section class="welcome">
+                <div>
+                    <h2>Welcome Back</h2>
+                    <p>Track your issued books, due dates, requests, and library updates.</p>
+                </div>
+                <div class="search-box">
+                    <input type="search" placeholder="Search books">
+                </div>
+            </section>
+
+            <section class="cards">
+                <div class="card">
+                    <span>Issued Books</span>
+                    <strong>3</strong>
+                </div>
+                <div class="card">
+                    <span>Due Soon</span>
+                    <strong>1</strong>
+                </div>
+                <div class="card">
+                    <span>Requests</span>
+                    <strong>2</strong>
+                </div>
+                <div class="card">
+                    <span>Returned</span>
+                    <strong>8</strong>
+                </div>
+            </section>
+
+            <section class="content-grid">
+                <div class="panel">
+                    <h3>Issued Books</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Book</th>
+                                <th>Author</th>
+                                <th>Due Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Python Basics</td>
+                                <td>Mark Lutz</td>
+                                <td>12 Jun 2026</td>
+                                <td><span class="status due">Due Soon</span></td>
+                            </tr>
+                            <tr>
+                                <td>Database Systems</td>
+                                <td>Ramez Elmasri</td>
+                                <td>18 Jun 2026</td>
+                                <td><span class="status returned">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td>Web Development</td>
+                                <td>Jon Duckett</td>
+                                <td>24 Jun 2026</td>
+                                <td><span class="status returned">Active</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="panel">
+                    <h3>Recent Activity</h3>
+                    <div class="activity">
+                        <div class="activity-item">
+                            <strong>Book issued</strong>
+                            <span>Python Basics was issued to your account.</span>
+                        </div>
+                        <div class="activity-item">
+                            <strong>Request pending</strong>
+                            <span>Your request for Clean Code is waiting for approval.</span>
+                        </div>
+                        <div class="activity-item">
+                            <strong>Book returned</strong>
+                            <span>Data Structures was returned successfully.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>Student Profile</h3>
+                    <div class="profile-list">
+                        <div class="profile-row">
+                            <span>Email</span>
+                            <strong>{{ request.session.username }}</strong>
+                        </div>
+                        <div class="profile-row">
+                            <span>Role</span>
+                            <strong>Student</strong>
+                        </div>
+                        <div class="profile-row">
+                            <span>Status</span>
+                            <strong>Active</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>Library Notice</h3>
+                    <p>Return books before the due date to avoid late fees. New arrivals are updated every week.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(255, 188, 87, 0.22), transparent 30%),
+                radial-gradient(circle at top right, rgba(65, 190, 255, 0.22), transparent 32%),
+                linear-gradient(135deg, #f6fbff 0%, #fff7ec 100%);
+            color: #1f2937;
+        }
+
+        .navbar {
+            height: 66px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 28px;
+            background: linear-gradient(135deg, #1e3a8a, #7c3aed);
+            color: #ffffff;
+            box-shadow: 0 10px 24px rgba(68, 56, 148, 0.22);
+        }
+
+        .navbar h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .navbar a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 9px 14px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 245px 1fr;
+            min-height: calc(100vh - 66px);
+        }
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.9);
+            border-right: 1px solid rgba(124, 58, 237, 0.14);
+            padding: 24px 18px;
+        }
+
+        .admin-box {
+            padding: 16px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #eef2ff, #ecfeff);
+            border: 1px solid #dbeafe;
+            margin-bottom: 22px;
+        }
+
+        .admin-box h2 {
+            margin: 0 0 6px;
+            font-size: 18px;
+        }
+
+        .admin-box p {
+            margin: 0;
+            color: #5d6b82;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .menu {
+            display: grid;
+            gap: 8px;
+        }
+
+        .menu a {
+            display: block;
+            text-decoration: none;
+            color: #374151;
+            padding: 11px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .menu a.active,
+        .menu a:hover {
+            background: linear-gradient(135deg, #2563eb, #06b6d4);
+            color: #ffffff;
+        }
+
+        .main {
+            padding: 28px;
+        }
+
+        .top-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .top-row h2 {
+            margin: 0 0 8px;
+            font-size: 28px;
+        }
+
+        .top-row p {
+            margin: 0;
+            color: #64748b;
+        }
+
+        .action-btn {
+            display: inline-block;
+            padding: 12px 16px;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #f97316, #ec4899);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            white-space: nowrap;
+            box-shadow: 0 10px 20px rgba(236, 72, 153, 0.22);
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .card,
+        .panel {
+            background: #ffffff;
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            border-radius: 8px;
+            box-shadow: 0 10px 28px rgba(30, 41, 59, 0.09);
+        }
+
+        .card {
+            padding: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.2));
+            pointer-events: none;
+        }
+
+        .card > * {
+            position: relative;
+        }
+
+        .card:nth-child(1) {
+            background: linear-gradient(135deg, #dbeafe, #eff6ff);
+        }
+
+        .card:nth-child(2) {
+            background: linear-gradient(135deg, #fce7f3, #fff1f2);
+        }
+
+        .card:nth-child(3) {
+            background: linear-gradient(135deg, #dcfce7, #f0fdf4);
+        }
+
+        .card:nth-child(4) {
+            background: linear-gradient(135deg, #fef3c7, #fff7ed);
+        }
+
+        .card span {
+            display: block;
+            color: #5d6b82;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .card strong {
+            font-size: 28px;
+            color: #111827;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 18px;
+        }
+
+        .panel {
+            padding: 20px;
+            border-top: 4px solid #38bdf8;
+        }
+
+        .panel h3 {
+            margin: 0 0 16px;
+            font-size: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 12px 10px;
+            border-bottom: 1px solid #edf1f7;
+            font-size: 14px;
+        }
+
+        th {
+            color: #5d6b82;
+            background: #f8fafd;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .active {
+            background: #e7f7ee;
+            color: #147a3d;
+        }
+
+        .pending {
+            background: #fff1d7;
+            color: #9a5b00;
+        }
+
+        .danger {
+            background: #ffe6e6;
+            color: #a12525;
+        }
+
+        .task-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .task {
+            padding: 13px;
+            border-radius: 6px;
+            background: #f8fafd;
+            border: 1px solid #edf1f7;
+        }
+
+        .task strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .task span {
+            color: #5d6b82;
+            font-size: 14px;
+        }
+
+        @media (max-width: 900px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                border-right: 0;
+                border-bottom: 1px solid #dce5f2;
+            }
+
+            .cards,
+            .content-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                height: auto;
+                min-height: 66px;
+                padding: 14px 18px;
+                display: grid;
+                gap: 10px;
+            }
+
+            .main {
+                padding: 20px 14px;
+            }
+
+            .top-row {
+                display: block;
+            }
+
+            .action-btn {
+                margin-top: 14px;
+            }
+
+            .cards,
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Library Management System</h1>
+        <a href="{% url 'logout' %}">Logout</a>
+    </nav>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="admin-box">
+                <h2>Admin Panel</h2>
+                <p>{{ request.session.username|default:"Administrator" }}</p>
+            </div>
+
+            <nav class="menu">
+                <a href="#" class="active">Dashboard</a>
+                <a href="#">Students</a>
+                <a href="#">Librarians</a>
+                <a href="/books/">Books</a>
+                <a href="#">Reports</a>
+                <a href="#">Settings</a>
+            </nav>
+        </aside>
+
+        <main class="main">
+            <section class="top-row">
+                <div>
+                    <h2>Admin Dashboard</h2>
+                    <p>Manage students, librarians, books, reports, and system activity.</p>
+                </div>
+                <a href="/books/add/" class="action-btn">Add New Book</a>
+            </section>
+
+            <section class="cards">
+                <div class="card">
+                    <span>Total Students</span>
+                    <strong>128</strong>
+                </div>
+                <div class="card">
+                    <span>Librarians</span>
+                    <strong>6</strong>
+                </div>
+                <div class="card">
+                    <span>Total Books</span>
+                    <strong>1,240</strong>
+                </div>
+                <div class="card">
+                    <span>Pending Requests</span>
+                    <strong>18</strong>
+                </div>
+            </section>
+
+            <section class="content-grid">
+                <div class="panel">
+                    <h3>Recent Users</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Role</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Anu Thomas</td>
+                                <td>Student</td>
+                                <td>anu@example.com</td>
+                                <td><span class="status active">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td>Rahul K</td>
+                                <td>Librarian</td>
+                                <td>rahul@example.com</td>
+                                <td><span class="status active">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td>Meera P</td>
+                                <td>Student</td>
+                                <td>meera@example.com</td>
+                                <td><span class="status pending">Pending</span></td>
+                            </tr>
+                            <tr>
+                                <td>John Mathew</td>
+                                <td>Student</td>
+                                <td>john@example.com</td>
+                                <td><span class="status danger">Blocked</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="panel">
+                    <h3>Admin Tasks</h3>
+                    <div class="task-list">
+                        <div class="task">
+                            <strong>Approve librarian account</strong>
+                            <span>1 new librarian profile is waiting for approval.</span>
+                        </div>
+                        <div class="task">
+                            <strong>Review overdue report</strong>
+                            <span>5 books crossed the return date this week.</span>
+                        </div>
+                        <div class="task">
+                            <strong>Update book categories</strong>
+                            <span>Science and computer books need category review.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>Book Summary</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Books</th>
+                                <th>Issued</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Computer Science</td>
+                                <td>420</td>
+                                <td>86</td>
+                            </tr>
+                            <tr>
+                                <td>Literature</td>
+                                <td>310</td>
+                                <td>54</td>
+                            </tr>
+                            <tr>
+                                <td>Commerce</td>
+                                <td>190</td>
+                                <td>33</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="panel">
+                    <h3>System Notice</h3>
+                    <p>Keep user records and book inventory updated every week for accurate reports.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
